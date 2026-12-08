@@ -1,5 +1,5 @@
 # =====================================================
-# OLA 2 - Opgave 2: Forbrugertillid og forbrugsvækst
+# OLA 2 - Opgave 2.1: Opdatering af DI's forbrugertillidsindikator
 # =====================================================
 
 library(dkstat)    # data fra Danmarks Statistik
@@ -112,16 +112,22 @@ lav_graf <- function(df, titel, undertitel) {
     geom_hline(yintercept = 0, color = "grey60") +
     scale_y_continuous(name = "Nettotal",
                        sec.axis = sec_axis(~ . / faktor, name = "Pct.")) +
-    scale_x_continuous(breaks = seq(2000, 2026, 2)) +
+    scale_x_continuous(breaks = seq(2000, 2026, 1)) +   # alle årstal
     scale_fill_manual(values = "#1f9bd1", name = NULL) +
     scale_color_manual(values = "grey30", name = NULL) +
     labs(title = titel, subtitle = undertitel, x = NULL,
          caption = "Kilde: Danmarks Statistik (FORV1 og NKHC1), DI (2016) og egne beregninger") +
+    guides(fill = guide_legend(order = 1), color = guide_legend(order = 2)) +
     theme_minimal() +
     theme(legend.position = "bottom",
-          panel.grid.minor = element_blank(),
-          plot.title    = element_text(face = "bold"),
-          plot.subtitle = element_text(color = "grey40", margin = margin(b = 15)),
+          panel.grid         = element_blank(),
+          # Streger ved akserne og ved hvert årstal (samme stil som Graf 4)
+          axis.line          = element_line(color = "grey30"),
+          axis.ticks         = element_line(color = "grey30"),
+          axis.ticks.length  = unit(5, "pt"),
+          axis.text.x        = element_text(angle = 90, vjust = 0.5, hjust = 1),
+          plot.title    = element_text(face = "bold", margin = margin(b = 10)),
+          plot.subtitle = element_text(color = "grey40", margin = margin(b = 25)),
           plot.caption  = element_text(color = "grey50", face = "italic", hjust = 0,
                                        margin = margin(t = 15)),
           axis.title.y       = element_text(margin = margin(r = 12)),
