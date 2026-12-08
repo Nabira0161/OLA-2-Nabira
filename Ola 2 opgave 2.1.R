@@ -110,7 +110,7 @@ lav_graf <- function(df, titel, undertitel) {
     geom_hline(yintercept = 0, color = "grey60") +
     scale_y_continuous(name = "Nettotal",
                        sec.axis = sec_axis(~ . / faktor, name = "Pct.")) +
-    scale_x_continuous(breaks = seq(2000, 2026, 1)) +   # alle årstal
+    scale_x_continuous(breaks = 2000:floor(max(df$tid))) +   # kun år med data
     scale_fill_manual(values = "#1f9bd1", name = NULL) +
     scale_color_manual(values = "grey30", name = NULL) +
     labs(title = titel, subtitle = undertitel, x = NULL,
@@ -161,4 +161,3 @@ resultat$R2 <- resultat$korrelation^2
 resultat$korrelation <- round(resultat$korrelation, 4)
 resultat$R2          <- round(resultat$R2, 4)
 resultat
-
