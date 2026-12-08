@@ -105,15 +105,22 @@ næste$dst_fti <- næste$F1
 næste
 
 
-# 5) Forudsig væksten med 95 % prædiktionsinterval
+# 5) Forudsig væksten i næste kvartal
 
-pred_di  <- predict(model_di,  newdata = næste,
-                    interval = "prediction", level = 0.95)
-pred_dst <- predict(model_dst, newdata = næste,
-                    interval = "prediction", level = 0.95)
+forudsigelse_di  <- predict(model_di,  newdata = næste)
+forudsigelse_dst <- predict(model_dst, newdata = næste)
 
-pred_di    # fit = forudsigelse, lwr-upr = interval
-pred_dst
+forudsigelse_di
+forudsigelse_dst
+
+# 95 % prædiktionsinterval (lwr = nederste grænse, upr = øverste grænse)
+interval_di  <- predict(model_di,  newdata = næste,
+                        interval = "prediction", level = 0.95)
+interval_dst <- predict(model_dst, newdata = næste,
+                        interval = "prediction", level = 0.95)
+
+interval_di
+interval_dst
 
 
 # 6) Graf: vækst i 4. kvartal hvert år og forudsigelsen for 2026K4
@@ -129,10 +136,10 @@ faktisk <- data.frame(navn  = substr(faktisk$kvartal, 1, 4),   # "2000K4" -> "20
 # Forudsigelserne for 2026K4
 forudsagt <- data.frame(
   navn  = c("2026 DI", "2026 DST"),
-  vækst = c(pred_di[1, "fit"], pred_dst[1, "fit"]),
+  vækst = c(forudsigelse_di, forudsigelse_dst),
   type  = c("Forudsigelse med DI-FTI", "Forudsigelse med DST-FTI"),
-  nedre = c(pred_di[1, "lwr"], pred_dst[1, "lwr"]),
-  øvre  = c(pred_di[1, "upr"], pred_dst[1, "upr"]))
+  nedre = c(interval_di[1, "lwr"], interval_dst[1, "lwr"]),
+  øvre  = c(interval_di[1, "upr"], interval_dst[1, "upr"]))
 
 graf_data <- rbind(faktisk, forudsagt)
 # Behold rækkefølgen på x-aksen
@@ -185,3 +192,4 @@ ggsave("graf4_ola2.png", graf4, width = 10, height = 6, dpi = 300, bg = "white")
 # Bruges til at sammenligne med gruppens forudsigelse for 2026K3
 # (DI-FTI -0,24 % og DST-FTI -0,74 %)
 tail(data_husholdning[, c("kvartal", "vækst")])
+
