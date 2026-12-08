@@ -177,3 +177,11 @@ graf4 <- ggplot(graf_data, aes(x = navn, y = vækst, fill = type)) +
 
 graf4
 ggsave("graf4_ola2.png", graf4, width = 10, height = 6, dpi = 300, bg = "white")
+
+
+# ---- 2.3 Salg resten af året ----
+
+# Den faktiske vækst i de seneste kvartaler.
+# Bruges til at sammenligne med gruppens forudsigelse for 2026K3
+# (DI-FTI -0,24 % og DST-FTI -0,74 %)
+tail(data_husholdning[, c("kvartal", "vækst")])
