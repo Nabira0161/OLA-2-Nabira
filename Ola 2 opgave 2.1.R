@@ -134,7 +134,7 @@ lav_graf <- function(df, titel, undertitel) {
 }
 
 graf2 <- lav_graf(kontrol,
-                  "DI's indikator fulgte forbruget tæt frem til 2016",
+                  "DI's indikator fulgte forbruget frem til 2016",
                   "DI-FTI og årlig realvækst i privatforbruget, 2000K1-2016K2")
 graf2
 ggsave("graf2_ola2.png", graf2, width = 10, height = 6, dpi = 300, bg = "white")
@@ -161,3 +161,4 @@ resultat$R2 <- resultat$korrelation^2
 resultat$korrelation <- round(resultat$korrelation, 4)
 resultat$R2          <- round(resultat$R2, 4)
 resultat
+
