@@ -8,8 +8,6 @@ library(tidyr)     # pivot_wider
 library(ggplot2)   # graf
 
 
-# ---- 2.1 Opdatering af DI's forbrugertillidsindikator ----
-
 # 1) Forbrugertillid fra FORV1 (månedlig)
 
 meta_forv <- dst_meta("FORV1")
