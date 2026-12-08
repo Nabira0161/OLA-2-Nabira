@@ -107,8 +107,9 @@ næste
 
 # 5) Forudsig væksten i næste kvartal
 
-forudsigelse_di  <- predict(model_di,  newdata = næste)
-forudsigelse_dst <- predict(model_dst, newdata = næste)
+# unname() fjerner navnet "1", så kun tallet er tilbage
+forudsigelse_di  <- unname(predict(model_di,  newdata = næste))
+forudsigelse_dst <- unname(predict(model_dst, newdata = næste))
 
 forudsigelse_di
 forudsigelse_dst
@@ -192,4 +193,3 @@ ggsave("graf4_ola2.png", graf4, width = 10, height = 6, dpi = 300, bg = "white")
 # Bruges til at sammenligne med gruppens forudsigelse for 2026K3
 # (DI-FTI -0,24 % og DST-FTI -0,74 %)
 tail(data_husholdning[, c("kvartal", "vækst")])
-
